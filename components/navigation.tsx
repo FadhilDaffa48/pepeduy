@@ -3,7 +3,7 @@
 import { Download, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { Brand } from "@/components/brand";
-import { downloadHref, navigation } from "@/lib/site";
+import { navigation } from "@/lib/site";
 
 const compactQuery = "(max-width: 700px)";
 
@@ -32,7 +32,7 @@ export function Navigation() {
   const firstLink = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
-    const sections = [...navigation.map(({ href }) => href), downloadHref].flatMap((href) => {
+    const sections = navigation.flatMap(({ href }) => {
       const section = document.getElementById(href.slice(1));
       return section ? [{ href, section }] : [];
     });
@@ -44,7 +44,7 @@ export function Navigation() {
       const readingLine = (header.current?.offsetHeight ?? 0) + 48;
       const current = sections.findLast(({ section }) => section.getBoundingClientRect().top <= readingLine);
       const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-      setActive(atEnd ? downloadHref : current?.href ?? "");
+      setActive(atEnd ? "#faq" : current?.href ?? "");
     }
 
     function scheduleUpdate() {
@@ -122,15 +122,13 @@ export function Navigation() {
             ))}
           </ul>
         </nav>
-        <a
-          className="button button-primary button-download nav-cta"
-          href={downloadHref}
-          aria-label="Download ExamMate"
-          onClick={handleAnchor}
+        <button
+          className="button button-primary button-pill nav-cta"
+          type="button"
         >
-          <Download size={17} aria-hidden />
-          <span>Download<span className="nav-cta-app"> app</span></span>
-        </a>
+          <Download size={17} aria-hidden="true" />
+          <span>Download app</span>
+        </button>
         <button
           className="nav-toggle"
           type="button"

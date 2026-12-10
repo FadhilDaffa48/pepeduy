@@ -2,13 +2,12 @@ import {
   ArrowRight, BookOpen, CalendarDays, Check, Download,
   ChevronDown, Clock3, Focus, GraduationCap, Layers3, ListOrdered, Sparkles, Timer,
 } from "lucide-react";
-import { Brand } from "@/components/brand";
 import { Navigation } from "@/components/navigation";
 import { HeroVisual, Phone, PriorityPreview } from "@/components/product-visuals";
 import { Reveal } from "@/components/reveal";
 import { StudyDemo } from "@/components/study-demo";
-import { getDownloadOptions } from "@/lib/downloads";
-import { downloadHref, faqs, navigation } from "@/lib/site";
+import { Footer } from "@/components/footer";
+import { faqs } from "@/lib/site";
 
 const problems = [
   { Icon: Layers3, title: "Too much to cover", text: "Lecture slides, reading lists and notes all compete for your attention." },
@@ -23,9 +22,6 @@ const steps = [
 ];
 
 export default function Home() {
-  const downloadOptions = getDownloadOptions();
-  const appAvailable = downloadOptions.length > 0;
-
   return (
     <div id="top">
       <a className="skip-link" href="#main">Skip to content</a>
@@ -38,10 +34,12 @@ export default function Home() {
               <h1 id="hero-title">Less stressing.<br /><span>More studying.</span></h1>
               <p>Know what to study first. ExamMate turns your exam dates, topics and free time into a study plan that fits your week.</p>
               <div className="hero-actions">
-                <a className="button button-primary button-download" href={downloadHref}><Download size={20} aria-hidden /> Download ExamMate</a>
+                <button className="button button-primary button-pill" type="button">
+                  <Download size={20} aria-hidden="true" />
+                  Download ExamMate
+                </button>
                 <a className="button button-secondary" href="#how-it-works">See how it works <ArrowRight size={17} aria-hidden /></a>
               </div>
-              {!appAvailable && <p className="hero-availability">Mobile download is not available yet.</p>}
             </div>
             <Reveal className="hero-visual"><HeroVisual /></Reveal>
           </div>
@@ -137,7 +135,11 @@ export default function Home() {
 
         <section className="section how-section" id="how-it-works" tabIndex={-1} aria-labelledby="how-title">
           <div className="shell">
-            <div className="section-intro section-intro-center"><p className="eyebrow">How it works</p><h2 id="how-title">Build your plan in three steps.</h2></div>
+            <div className="section-intro section-intro-center">
+              <p className="eyebrow">How the prototype works</p>
+              <h2 id="how-title">Build your plan in three steps.</h2>
+              <p>The product screens show the planned flow. The browser demo below uses sample exams and study time so you can try the scheduling idea now.</p>
+            </div>
             <ol className="steps">
               {steps.map(({ Icon, title, text }) => (
                 <li key={title}>
@@ -160,16 +162,9 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section about" id="about" tabIndex={-1} aria-labelledby="about-title">
-          <div className="shell about-grid">
-            <div><p className="eyebrow">About ExamMate</p><h2 id="about-title">Built for the decisions before you study.</h2></div>
-            <p>ExamMate started as a university Digital Product Management project. It helps students prepare for overlapping exams by explaining what to study first and building a schedule around the time they have.</p>
-          </div>
-        </section>
-
         <section className="section faq" id="faq" tabIndex={-1} aria-labelledby="faq-title">
           <div className="shell faq-grid">
-            <div className="section-intro"><p className="eyebrow">FAQ</p><h2 id="faq-title">Common questions</h2></div>
+            <div className="section-intro"><p className="eyebrow">FAQ</p><h2 id="faq-title">Common questions</h2><p>Quick answers about ExamMate and the interactive demo.</p></div>
             <div className="faq-items">
               {faqs.map(({ question, answer }) => (
                 <details name="exammate-faq" key={question}>
@@ -181,33 +176,14 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="final-section" id="download" tabIndex={-1} aria-labelledby="final-title">
-          <div className="shell final-panel">
-            <div className="final-motif" aria-hidden="true"><i /><i /><i /></div>
-            <div className="final-content">
-              <h2 id="final-title">Download ExamMate</h2>
-              {appAvailable
-                ? <p>Get ExamMate on your phone and plan what to study for exam week.</p>
-                : <p>The mobile app isn’t available to download yet. You can explore a sample study plan in your browser.</p>}
-              <div className="final-actions">
-                {downloadOptions.map(({ label, href, download }) => (
-                  <a key={label} className="button button-inverse button-download" href={href} download={download}>
-                    <Download size={19} aria-hidden /> {label}
-                  </a>
-                ))}
-                {!appAvailable && <a className="button button-inverse" href="#demo">Explore the online demo <ArrowRight size={18} aria-hidden /></a>}
-              </div>
-            </div>
+        <section className="closing-cta" aria-labelledby="closing-cta-title">
+          <div className="shell closing-cta-inner">
+            <div><p className="eyebrow">Make your time count</p><h2 id="closing-cta-title">See a study plan take shape.</h2></div>
+            <button className="button button-primary button-pill" type="button"><Download size={18} aria-hidden="true" /> Download ExamMate</button>
           </div>
         </section>
       </main>
-      <footer className="footer">
-        <div className="shell footer-inner">
-          <Brand />
-          <nav aria-label="Footer"><ul>{[...navigation, { href: "#about", label: "About" }].map(({ href, label }) => <li key={href}><a href={href}>{label}</a></li>)}</ul></nav>
-          <p>University launch simulation</p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

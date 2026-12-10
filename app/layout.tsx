@@ -12,9 +12,11 @@ const jakarta = localFont({
 const description = "ExamMate helps university students decide what to study first and make a study plan that fits the time they have.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://exammate-five.vercel.app"),
   title: "ExamMate | Know what to study first",
   description,
   applicationName: "ExamMate",
+  alternates: { canonical: "/" },
   icons: { icon: "/assets/app-icon.png" },
   openGraph: {
     title: "ExamMate | Know what to study first",
