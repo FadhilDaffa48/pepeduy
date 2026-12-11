@@ -13,6 +13,14 @@ function DialogScroll({ label, children }: { label: string; children: ReactNode 
     const element = scrollArea.current;
     if (!element) return;
 
+    const dialog = element.closest("dialog");
+    function resetScroll() {
+      const currentElement = scrollArea.current;
+      if (!currentElement) return;
+      currentElement.scrollTo({ top: 0, behavior: "instant" });
+      setProgress(0);
+    }
+
     function measure() {
       const currentElement = scrollArea.current;
       if (!currentElement) return;
@@ -26,8 +34,12 @@ function DialogScroll({ label, children }: { label: string; children: ReactNode 
 
     const observer = new ResizeObserver(measure);
     observer.observe(element);
+    dialog?.addEventListener("close", resetScroll);
     measure();
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      dialog?.removeEventListener("close", resetScroll);
+    };
   }, []);
 
   function updateProgress(event: UIEvent<HTMLDivElement>) {
@@ -54,6 +66,16 @@ export function Footer() {
   const aboutDialog = useRef<HTMLDialogElement>(null);
   const privacyDialog = useRef<HTMLDialogElement>(null);
   const termsDialog = useRef<HTMLDialogElement>(null);
+
+  function openDialog(dialogRef: { current: HTMLDialogElement | null }) {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    dialog.showModal();
+    requestAnimationFrame(() => {
+      dialog.querySelector<HTMLElement>(".footer-dialog-scroll")?.scrollTo({ top: 0, behavior: "instant" });
+    });
+  }
+
   function closeOnBackdrop(event: MouseEvent<HTMLDialogElement>) {
     const bounds = event.currentTarget.getBoundingClientRect();
     const { clientX, clientY } = event;
@@ -88,7 +110,7 @@ export function Footer() {
             <nav className="footer-column" aria-label="Company">
               <h2>Company</h2>
               <ul>
-                <li><button type="button" onClick={() => aboutDialog.current?.showModal()}>About ExamMate</button></li>
+                <li><button type="button" onClick={() => openDialog(aboutDialog)}>About ExamMate</button></li>
                 <li><a href="#how-it-works">Our approach</a></li>
               </ul>
             </nav>
@@ -102,8 +124,8 @@ export function Footer() {
             <nav className="footer-column" aria-label="Legal">
               <h2>Legal</h2>
               <ul>
-                <li><button type="button" onClick={() => privacyDialog.current?.showModal()}>Privacy</button></li>
-                <li><button type="button" onClick={() => termsDialog.current?.showModal()}>Terms</button></li>
+                <li><button type="button" onClick={() => openDialog(privacyDialog)}>Privacy</button></li>
+                <li><button type="button" onClick={() => openDialog(termsDialog)}>Terms</button></li>
               </ul>
             </nav>
           </div>
