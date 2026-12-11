@@ -25,6 +25,21 @@
   --header-height: 76px;
 }
 
+* {
+  scrollbar-color: #756be0 transparent;
+  scrollbar-width: thin;
+}
+*::-webkit-scrollbar { width: 9px; height: 9px; }
+*::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+*::-webkit-scrollbar-track, *::-webkit-scrollbar-track-piece { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  min-height: 36px;
+  border: 2px solid transparent;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #8b82ed, #5146c9) padding-box;
+}
+*::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #7167df, #3c33b8) padding-box; }
+
 html { scroll-behavior: smooth; }
 body {
   background: var(--white);
@@ -311,8 +326,7 @@ h1, h2, h3 { text-wrap: balance; }
 .footer-dialog { position: fixed; inset: 0; width: min(560px, calc(100% - 36px)); max-width: none; max-height: min(84dvh, 680px); overflow-y: auto; margin: auto; padding: clamp(24px, 5vw, 36px); border: 1px solid var(--line); border-radius: 22px; background: var(--white); color: var(--navy); box-shadow: 0 28px 90px #19144738; }
 .footer-dialog-scrollable { overflow: hidden; padding: 0; }
 .footer-dialog-scroll-frame { position: relative; max-height: min(84dvh, 680px); overflow: hidden; border-radius: inherit; }
-.footer-dialog-scroll { max-height: min(84dvh, 680px); overflow-y: auto; padding: clamp(24px, 5vw, 36px); scrollbar-width: none; }
-.footer-dialog-scroll::-webkit-scrollbar { display: none; }
+.footer-dialog-scroll { max-height: min(84dvh, 680px); overflow-y: auto; padding: clamp(24px, 5vw, 36px); scrollbar-gutter: stable; }
 .footer-dialog-progress { position: absolute; z-index: 3; inset: 0 0 auto; height: 3px; background: #e7e4f2; pointer-events: none; }
 .footer-dialog-progress span { display: block; height: 100%; border-radius: 0 3px 3px 0; background: linear-gradient(90deg, var(--indigo), #8b5cf6); transition: width .12s linear; }
 .footer-dialog-scrollable[open] .footer-dialog-progress span { animation: dialog-progress-intro .65s cubic-bezier(.22, 1, .36, 1) both; }
